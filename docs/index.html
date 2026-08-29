@@ -609,6 +609,38 @@ h2{font-family:var(--font-display);font-weight:400;letter-spacing:.02em;
   align-items:start}
 @media(max-width:60rem){.agent-grid{grid-template-columns:minmax(0,1fr);gap:var(--space-xl)}}
 .agent-copy .lede{color:var(--muted-dk);max-width:46ch}
+/* the section now opens with a full-width intro, then a split fold:
+   Tamir's portrait beside the live chat — the person next to his agent. */
+.agent-intro{margin-bottom:var(--space-xl);max-width:64ch}
+.agent-intro .lede{color:var(--muted-dk);max-width:54ch}
+.agent-aside{display:flex;flex-direction:column;gap:var(--space-xl)}
+/* the cover is a black-backed JPEG; on the navy band a bare rectangle would
+   read as a sticker. The photo carries no frame — its edges are dissolved by a
+   mask so the studio black melts into the section, and an azure halo sits
+   behind it so the dissolve reveals glow, not a seam. */
+.tamir-figure{position:relative;isolation:isolate;margin:0}
+.tamir-figure::before{content:"";position:absolute;z-index:-1;
+  inset:-2% -10% -3% -10%;
+  background:radial-gradient(56% 56% at 50% 40%,
+    oklch(62.5% 0.157 245 / .32),
+    oklch(50.4% 0.139 249 / .11) 44%,transparent 70%)}
+.tamir-photo{display:block;width:100%;height:auto;
+  -webkit-mask-image:
+    linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%),
+    linear-gradient(180deg,transparent 0,#000 7%,#000 91%,transparent 100%);
+  -webkit-mask-composite:source-in;
+          mask-image:
+    linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%),
+    linear-gradient(180deg,transparent 0,#000 7%,#000 91%,transparent 100%);
+          mask-composite:intersect}
+.tamir-cap{margin-top:var(--space-sm);text-align:center;font-size:12.5px;
+  letter-spacing:.02em;color:var(--faint-dk)}
+.tamir-cap b{color:var(--ink-dk-2);font-weight:600}
+@media(max-width:60rem){
+  .agent-intro{margin-bottom:var(--space-lg)}
+  .agent-aside{gap:var(--space-lg)}
+  .tamir-figure{max-width:380px;margin-inline:auto}
+}
 .steps{margin-top:var(--space-lg);display:flex;flex-direction:column}
 .stp{display:flex;gap:var(--space-md);align-items:flex-start;
   padding:var(--space-md) 0;border-top:1px solid var(--hair-dk)}
@@ -699,6 +731,15 @@ footer{background:var(--ink-900);padding:76px var(--gutter) 40px}
 .foot-in{max-width:1180px;margin:0 auto}
 .foot-letter{max-width:56ch;margin-inline:auto;text-align:center}
 .foot-mark{width:56px;height:49px;object-fit:contain;margin-inline:auto;display:block}
+/* the letter is signed by a person — so a person signs it. Tamir's face, cropped
+   to a disc; the cover's studio black blends straight into the ink-900 floor, and
+   an azure halo lifts it off the page the way the logo mark used to. */
+.foot-portrait{display:block;width:88px;height:88px;margin-inline:auto;
+  border-radius:50%;overflow:hidden;border:1px solid var(--hair-dk2);
+  box-shadow:0 0 0 5px oklch(62.5% 0.157 245 / .06),
+             0 20px 42px -24px oklch(62.5% 0.157 245 / .55)}
+.foot-portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 10%;
+  display:block}
 .foot-letter .close{margin-top:var(--space-lg);font-family:var(--font-display);
   font-size:clamp(1.35rem,2.6vw,1.85rem);line-height:1.5;color:var(--ink-dk);
   letter-spacing:.02em}
@@ -1067,10 +1108,16 @@ button:disabled:hover,input:disabled:hover{background-color:inherit;border-color
 <!-- AGENT -->
 <section class="agent-sec" id="agent">
   <div class="wrap">
+    <div class="agent-intro reveal">
+      <h2>איתך, יד ביד, בדרך למסע בלתי נשכח.</h2>
+      <p class="lede">הסוכן מתשאל אותך בדיוק כמו שאני הייתי — יעד, תאריכים, מי נוסע, מה אתם אוהבים, צרכים מיוחדים ותקציב — ומפיק ברושור ראשוני תוך שניות.</p>
+    </div>
     <div class="agent-grid">
-      <div class="agent-copy reveal">
-        <h2>איתך, יד ביד, בדרך למסע בלתי נשכח.</h2>
-        <p class="lede">הסוכן מתשאל אותך בדיוק כמו שאני הייתי — יעד, תאריכים, מי נוסע, מה אתם אוהבים, צרכים מיוחדים ותקציב — ומפיק ברושור ראשוני תוך שניות.</p>
+      <div class="agent-aside reveal">
+        <figure class="tamir-figure">
+          <img class="tamir-photo" src="assets/tamir-cover.jpg" width="1122" height="1402" loading="lazy" decoding="async" alt="תמיר אטיאס, סוכן הנסיעות — בחליפה כחולה על רקע גלובוס זוהר">
+          <figcaption class="tamir-cap"><b>תמיר אטיאס</b> · האדם שמאחורי הסוכן</figcaption>
+        </figure>
         <div class="steps">
           <div class="stp"><span class="n" aria-hidden="true">01</span><div><b>שיחה קצרה</b><span>שאלה אחת בכל פעם, בגובה העיניים</span></div></div>
           <div class="stp"><span class="n" aria-hidden="true">02</span><div><b>ברושור מותאם</b><span>כולל דגשי נגישות מלאים במידת הצורך</span></div></div>
@@ -1104,7 +1151,7 @@ button:disabled:hover,input:disabled:hover{background-color:inherit;border-color
 <footer>
   <div class="foot-in">
     <div class="foot-letter">
-      <img class="foot-mark" src="assets/logo-mark-rev.png" alt="" width="56" height="49">
+      <span class="foot-portrait"><img src="assets/tamir-cover.jpg" alt="תמיר אטיאס" width="88" height="88" loading="lazy" decoding="async"></span>
       <p class="close">אני בודק כל מסלול על עצמי לפני שאני שולח אליו מישהו אחר. זו לא תוספת לשירות — זו הדרך שבה אני נוסע.
         <span class="sign">— תמיר אטיאס</span></p>
       <p class="ps">נ.ב. הדרך הכי מהירה להתחיל היא פשוט <a href="#agent">לדבר עם הסוכן</a>. הוא אוסף את כל מה שצריך, ואני חוזר אליכם אישית.</p>
